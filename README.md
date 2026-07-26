@@ -4,8 +4,8 @@ A Paper plugin that allows players to breed skeleton horses with bone meal and z
 
 ## Requirements
 
-- Paper 1.21.11
-- Java 21
+- Paper 26.2
+- Java 25
 
 ## Building
 
@@ -21,9 +21,9 @@ The plugin JAR is created in `build/libs`.
 
 ```text
 src/
-└── main/
-    ├── java/        Java plugin source
-    └── resources/   Paper plugin metadata
+`-- main/
+    |-- java/        Java plugin source
+    `-- resources/   Paper plugin metadata
 ```
 
 ## License
