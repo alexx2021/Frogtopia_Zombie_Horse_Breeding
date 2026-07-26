@@ -23,6 +23,12 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
 public final class BreedingListener implements Listener {
+    private final FoalGrowthService foalGrowthService;
+
+    public BreedingListener(FoalGrowthService foalGrowthService) {
+        this.foalGrowthService = Objects.requireNonNull(foalGrowthService, "foalGrowthService");
+    }
+
     @EventHandler
     public void onEntityClick(PlayerInteractEntityEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) {
@@ -104,6 +110,7 @@ public final class BreedingListener implements Listener {
         newborn.setBaby();
         newborn.setTamed(true);
         newborn.setHealth(requireAttribute(newborn, Attribute.MAX_HEALTH).getValue());
+        foalGrowthService.trackNewborn(newborn);
 
         resetBreedingState(parent);
         resetBreedingState(mate);

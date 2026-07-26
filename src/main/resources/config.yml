@@ -1,0 +1,2 @@
+# Normal horse foals take 24,000 loaded ticks (20 minutes at 20 TPS) to mature.
+growth-duration-ticks: 24000
