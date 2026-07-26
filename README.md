@@ -1,6 +1,6 @@
 # Frogtopia Zombie Horse Breeding
 
-A Paper plugin that allows players to breed skeleton horses with bone meal and zombie horses with red mushrooms.
+A Paper plugin that allows players to breed skeleton and zombie horses with golden carrots or golden apples.
 
 ## Requirements
 

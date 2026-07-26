@@ -36,12 +36,11 @@ public final class BreedingListener implements Listener {
             if (horse.getLoveModeTicks() != 0 || horse.getAge() != 0) {
                 return;
             }
+            if (!isBreedingFood(itemInHand.getType())) {
+                return;
+            }
 
             if (horse instanceof SkeletonHorse skeletonHorse) {
-                if (itemInHand.getType() != Material.BONE_MEAL) {
-                    return;
-                }
-
                 for (Entity nearbyEntity : nearbyEntities) {
                     if (nearbyEntity instanceof SkeletonHorse mate && mate.getLoveModeTicks() > 0 && mate.isAdult()) {
                         spawnBaby(skeletonHorse, mate, EntityType.SKELETON_HORSE);
@@ -49,10 +48,6 @@ public final class BreedingListener implements Listener {
                     }
                 }
             } else {
-                if (itemInHand.getType() != Material.RED_MUSHROOM) {
-                    return;
-                }
-
                 ZombieHorse zombieHorse = (ZombieHorse) horse;
                 for (Entity nearbyEntity : nearbyEntities) {
                     if (nearbyEntity instanceof ZombieHorse mate && mate.getLoveModeTicks() > 0 && mate.isAdult()) {
@@ -72,10 +67,20 @@ public final class BreedingListener implements Listener {
 
     @EventHandler
     public void doNotMountHorse(PlayerInteractEntityEvent event) {
-        if (event.getRightClicked() instanceof SkeletonHorse
-                && event.getPlayer().getInventory().getItemInMainHand().getType() == Material.BONE_MEAL) {
+        if (event.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+
+        Entity entity = event.getRightClicked();
+        boolean isBreedableHorse = entity instanceof SkeletonHorse || entity instanceof ZombieHorse;
+        Material itemType = event.getPlayer().getInventory().getItemInMainHand().getType();
+        if (isBreedableHorse && isBreedingFood(itemType)) {
             event.setCancelled(true);
         }
+    }
+
+    private boolean isBreedingFood(Material material) {
+        return material == Material.GOLDEN_CARROT || material == Material.GOLDEN_APPLE;
     }
 
     private void spawnBaby(AbstractHorse parent, AbstractHorse mate, EntityType babyType) {
