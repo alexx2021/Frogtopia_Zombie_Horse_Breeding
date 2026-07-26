@@ -1,10 +1,15 @@
 package io.github.alexx2021.frogtopia.zombiehorsebreeding;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.DoubleSupplier;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.AbstractHorse;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
@@ -95,11 +100,67 @@ public final class BreedingListener implements Listener {
 
         parent.getWorld().strikeLightningEffect(birthLocation);
         AbstractHorse newborn = (AbstractHorse) parent.getWorld().spawnEntity(birthLocation, babyType);
+        applyInheritedStats(parent, mate, newborn);
         newborn.setBaby();
         newborn.setTamed(true);
+        newborn.setHealth(requireAttribute(newborn, Attribute.MAX_HEALTH).getValue());
 
         resetBreedingState(parent);
         resetBreedingState(mate);
+    }
+
+    private void applyInheritedStats(AbstractHorse firstParent, AbstractHorse secondParent, AbstractHorse newborn) {
+        DoubleSupplier random = ThreadLocalRandom.current()::nextDouble;
+        inheritStat(
+                firstParent,
+                secondParent,
+                newborn,
+                Attribute.MAX_HEALTH,
+                HorseStatInheritance.MAX_HEALTH,
+                random
+        );
+        inheritStat(
+                firstParent,
+                secondParent,
+                newborn,
+                Attribute.MOVEMENT_SPEED,
+                HorseStatInheritance.MOVEMENT_SPEED,
+                random
+        );
+        inheritStat(
+                firstParent,
+                secondParent,
+                newborn,
+                Attribute.JUMP_STRENGTH,
+                HorseStatInheritance.JUMP_STRENGTH,
+                random
+        );
+    }
+
+    private void inheritStat(
+            AbstractHorse firstParent,
+            AbstractHorse secondParent,
+            AbstractHorse newborn,
+            Attribute attribute,
+            HorseStatInheritance.StatRange range,
+            DoubleSupplier random
+    ) {
+        AttributeInstance firstAttribute = requireAttribute(firstParent, attribute);
+        AttributeInstance secondAttribute = requireAttribute(secondParent, attribute);
+        double inheritedValue = HorseStatInheritance.createOffspringValue(
+                firstAttribute.getBaseValue(),
+                secondAttribute.getBaseValue(),
+                range,
+                random
+        );
+        requireAttribute(newborn, attribute).setBaseValue(inheritedValue);
+    }
+
+    private AttributeInstance requireAttribute(AbstractHorse horse, Attribute attribute) {
+        return Objects.requireNonNull(
+                horse.getAttribute(attribute),
+                () -> horse.getType() + " is missing required attribute " + attribute
+        );
     }
 
     private void resetBreedingState(AbstractHorse horse) {

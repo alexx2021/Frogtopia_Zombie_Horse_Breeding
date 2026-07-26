@@ -2,6 +2,9 @@
 
 A Paper plugin that allows players to breed skeleton and zombie horses with golden carrots or golden apples.
 
+Each foal independently inherits max health, movement speed, and jump strength from its parents
+using Minecraft's midpoint, spread, three-roll average, and range-reflection formula.
+
 ## Requirements
 
 - Paper 26.2
