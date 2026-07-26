@@ -1,0 +1,7 @@
+name: FrogtopiaZombieHorseBreeding
+version: '${version}'
+main: io.github.alexx2021.frogtopia.zombiehorsebreeding.FrogtopiaZombieHorseBreedingPlugin
+description: Allows skeleton and zombie horses to breed.
+author: Alexx
+website: https://github.com/alexx2021/Frogtopia_Zombie_Horse_Breeding
+api-version: '1.21.11'
