@@ -20,7 +20,7 @@ the setting does not alter the remaining growth time of existing managed foals.
 
 ## Requirements
 
-- Paper 26.2
+- Paper 26.4.1
 - Java 25
 
 ## Building
